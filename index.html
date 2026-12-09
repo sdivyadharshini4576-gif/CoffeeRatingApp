@@ -1,0 +1,39 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coffee Rating Application</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <div class="container">
+        <h1>☕ Coffee Rating Application</h1>
+        <p class="subtitle">Vote for your favourite coffee!</p>
+
+        {% for item in items %}
+        <div class="coffee-card {% if loop.first and item.votes > 0 %}leader{% endif %}">
+
+            <div>
+                <h2>{{ item.name }}</h2>
+                <p>Votes: <strong>{{ item.votes }}</strong></p>
+
+                {% if loop.first and item.votes > 0 %}
+                    <span class="winner">🏆 Leader</span>
+                {% endif %}
+            </div>
+
+            <form action="{{ url_for('vote', item_id=item.id) }}" method="POST">
+                <button type="submit">Vote ❤️</button>
+            </form>
+
+        </div>
+        {% endfor %}
+
+        <p class="footer">Thank you for voting! ☕</p>
+    </div>
+
+</body>
+</html>
